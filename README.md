@@ -1,4 +1,4 @@
-# Simulasi Pengisian Token
+# Simulasi Pengisian Token Meteran Prabayar
 
 Program Python ini mensimulasikan 100 pelanggan sintetis berusia 50–85 tahun
 dengan gangguan motorik ringan dan jarak pandang menurun saat memasukkan token
