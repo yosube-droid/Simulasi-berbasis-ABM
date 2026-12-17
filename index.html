@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulasi Pengisian Token Prabayar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Agent-Based Modeling</p>
+        <h1>Simulasi Pengisian Token Prabayar</h1>
+      </div>
+      <div class="controls" aria-label="Kontrol simulasi">
+        <button id="playBtn" class="primary-btn" type="button">
+          <span id="playIcon">▶</span>
+          <span id="playText">Mulai</span>
+        </button>
+        <button id="resetBtn" class="icon-btn" type="button" title="Ulangi simulasi">↻</button>
+        <select id="speedSelect" aria-label="Kecepatan animasi">
+          <option value="1100">1×</option>
+          <option value="650" selected>2×</option>
+          <option value="320">4×</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Ringkasan simulasi">
+      <article class="metric-card">
+        <span class="metric-icon blue">P</span>
+        <div><strong id="totalAgents">0</strong><small>Total Partisipan</small></div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-icon green">✓</span>
+        <div><strong id="successCount">0</strong><small>Berhasil</small></div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-icon orange">↻</span>
+        <div><strong id="retryCount">0</strong><small>Percobaan ulang</small></div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-icon red">!</span>
+        <div><strong id="missCount">0</strong><small>Total salah tekan</small></div>
+      </article>
+    </section>
+
+    <section class="simulation-grid">
+      <article class="panel meter-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Lingkungan</p>
+            <h2>Meteran Prabayar</h2>
+          </div>
+          <span id="meterStatus" class="status-badge idle">SIAP</span>
+        </div>
+
+        <div class="meter-scene">
+          <div class="agent" id="agent">
+            <div class="agent-head"></div>
+            <div class="agent-body">
+              <span class="agent-arm left"></span>
+              <span class="agent-arm right"></span>
+            </div>
+            <div class="agent-label" id="agentLabel">Partisipan</div>
+          </div>
+
+          <div class="meter">
+            <div class="meter-brand">PRABAYAR</div>
+            <div class="screen">
+              <span id="screenText">MASUKKAN TOKEN</span>
+            </div>
+            <div class="keypad" id="keypad"></div>
+            <div class="meter-slot"></div>
+          </div>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-meta">
+            <span id="progressLabel">Menunggu Partisipan</span>
+            <strong id="progressValue">0%</strong>
+          </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+      </article>
+
+      <aside class="side-column">
+        <article class="panel agent-panel">
+          <div class="panel-heading compact">
+            <div><p class="panel-kicker">Agen Aktif</p><h2>Profil Partisipan</h2></div>
+            <span id="agentId" class="id-chip">—</span>
+          </div>
+          <div class="profile">
+            <div class="profile-visual">
+              <div class="profile-avatar">50+</div>
+            </div>
+            <dl>
+              <div><dt>Usia</dt><dd id="agentAge">— tahun</dd></div>
+              <div><dt>Motorik</dt><dd>Gangguan ringan</dd></div>
+              <div><dt>Penglihatan</dt><dd>Jarak pandang menurun</dd></div>
+            </dl>
+          </div>
+          <div class="attempt-row">
+            <span>Percobaan</span>
+            <div id="attemptDots" class="attempt-dots"></div>
+          </div>
+        </article>
+
+        <article class="panel activity-panel">
+          <div class="panel-heading compact">
+            <div><p class="panel-kicker">Real-time</p><h2>Aktivitas</h2></div>
+          </div>
+          <div id="activityLog" class="activity-log" aria-live="polite"></div>
+        </article>
+      </aside>
+    </section>
+
+    <section id="resultsSection" class="results-section" hidden aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <p class="panel-kicker">Verifikasi dan Validasi</p>
+          <h2>Hasil Akhir Eksperimen Simulasi</h2>
+        </div>
+        <span id="resultsStatus" class="status-badge success">SIMULASI SELESAI</span>
+      </div>
+
+      <div class="result-summary-grid">
+        <article class="result-card">
+          <span>Status verifikasi</span>
+          <strong>LULUS</strong>
+          <small>Invariant dan pemeriksaan teknis</small>
+        </article>
+        <article class="result-card">
+          <span>Validasi eksternal</span>
+          <strong>Belum lengkap</strong>
+          <small>Memerlukan data pengguna lapangan</small>
+        </article>
+        <article class="result-card">
+          <span>Replikasi eksperimen</span>
+          <strong id="replicationCount">30 × 1.000</strong>
+          <small>30 seed pada delapan skenario</small>
+        </article>
+        <article class="result-card">
+          <span>Batas satu percobaan</span>
+          <strong>90,027%</strong>
+          <small>Keberhasilan pada S6</small>
+        </article>
+      </div>
+
+      <article class="panel table-panel">
+        <div class="panel-heading compact">
+          <div>
+            <p class="panel-kicker">Ringkasan 8 Skenario</p>
+            <h2>Rata-rata Antar-Replika</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Skenario</th>
+                <th>Keberhasilan</th>
+                <th>Percobaan</th>
+                <th>Salah tekan</th>
+                <th>Koreksi</th>
+                <th>Durasi</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioResultBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="chart-grid">
+        <article class="panel chart-card">
+          <h3>Keberhasilan Antar-Skenario</h3>
+          <img src="grafik_keberhasilan_skenario.png" alt="Grafik keberhasilan antar-skenario">
+        </article>
+        <article class="panel chart-card">
+          <h3>Durasi Penyelesaian</h3>
+          <img src="grafik_durasi_skenario.png" alt="Grafik durasi penyelesaian antar-skenario">
+        </article>
+        <article class="panel chart-card chart-wide">
+          <h3>Sensitivitas Usia, Motorik, dan Penglihatan</h3>
+          <img src="grafik_sensitivitas.png" alt="Grafik sensitivitas parameter">
+        </article>
+      </div>
+
+      <div class="analysis-grid">
+        <article class="panel analysis-card">
+          <p class="panel-kicker">Verifikasi</p>
+          <h3>Konsistensi Teknis Model</h3>
+          <ul>
+            <li>Invariant <strong>salah_tekan = dikoreksi + lolos</strong> lulus pada 1.000 percobaan kondisi paling tinggi.</li>
+            <li>Monte Carlo mendekati solusi analitis dengan selisih maksimum <strong>0,005476</strong>.</li>
+            <li>Kelima seed repeatability menghasilkan <strong>100 dari 100 agen berhasil</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="panel analysis-card">
+          <p class="panel-kicker">Validasi</p>
+          <h3>Distribusi dan Data Lapangan</h3>
+          <ul>
+            <li>Usia mengikuti <strong>Discrete Uniform(50,85)</strong> pada uji alpha 5%.</li>
+            <li>Motorik dan penglihatan konsisten dengan generator Uniform sintetis.</li>
+            <li>Parameter numerik masih asumsi dan belum dikalibrasi terhadap pengguna nyata.</li>
+          </ul>
+        </article>
+
+        <article class="panel analysis-card">
+          <p class="panel-kicker">Uji Statistik</p>
+          <h3>Perbedaan Antar-Skenario</h3>
+          <ul>
+            <li>ANOVA menolak kesamaan rata-rata pada semua respons utama pada alpha 5%.</li>
+            <li>Dua percobaan meningkatkan keberhasilan sebesar <strong>8,993 poin persentase</strong>.</li>
+            <li>Satu vs dua percobaan: <strong>t=-58,447; p=1,214×10⁻³¹</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="panel analysis-card">
+          <p class="panel-kicker">Sensitivitas</p>
+          <h3>Dampak Parameter</h3>
+          <ul>
+            <li>Usia 50→85: durasi <strong>27,561→34,817 detik</strong>.</li>
+            <li>Motorik 0→1: durasi <strong>25,060→35,793 detik</strong>.</li>
+            <li>Penglihatan 0→1: durasi <strong>26,519→34,637 detik</strong>.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="panel conclusion-card">
+        <p class="panel-kicker">Kesimpulan Akhir</p>
+        <h3>Usia lanjut, gangguan motorik/penglihatan, dan keterbatasan percobaan berasosiasi dengan beban kesalahan serta durasi yang lebih tinggi.</h3>
+        <p>
+          Hasil simulasi menunjukkan pola konseptual yang konsisten untuk eksperimen disertasi, tetapi
+          tidak membuktikan hubungan sebab-akibat atau kinerja pengguna nyata. Kalibrasi dan validasi
+          lapangan tetap diperlukan sebelum digunakan sebagai dasar keputusan operasional.
+        </p>
+      </article>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
